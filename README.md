@@ -10,23 +10,23 @@ A single reusable AI image formula that locks three things at once — one named
 
 ```text
 ONE FORMULA, SAME FACE: MARA VOSS
-FACE LOCK (verbatim): Mara Voss,34, oval/high cheekbones, straight brows, hazel almond eyes, scar through left brow, straight nose, full lower lip, chin-length black bob/blunt fringe, olive skin, mole below right mouth.
-STYLE LOCK: gouache, dry-brush grain, ink outlines, teal/ochre/rust only.
-LIGHT LOCK: window camera-left, 3200K amber key, teal shadow fill, hair rim.
-TEMPLATE: "[FACE]+[STYLE]+[LIGHT], [SCENE], [ACTION], [WARDROBE], [50mm eye-level waist-up 4:5], identical face, seed=SAME, ref=Mara-1@0.85, neg=different/aged/twin/photo/3D/anime/flash"
-1 Mara [rainy Lisbon tram stop][waiting, umbrella down][rust trench]
-2 Mara [dawn fishing dock][hauling rope][teal oilskin]
-3 Mara [jazz cellar][singing on mic][ochre dress]
-CHECK [ ]Likeness drift: scar/mole/brows/bob same? [ ]Light mismatch: amber-left+teal shadow+rim? [ ]Palette creep: teal/ochre/rust only? [ ]Style: gouache+ink? Any FAIL: reroll seed only; edit scene/action/wardrobe, never locks.
+FACE LOCK: Mara Voss,34, oval/high cheekbones, straight brows, hazel almond eyes, scar through left brow, nose, full lower lip, black chin bob/blunt fringe, olive skin, mole below right mouth.
+STYLE LOCK: gouache, dry-brush, ink, teal/ochre/rust only.
+LIGHT LOCK: window camera-left, 3200K amber, teal shadow, hair rim.
+TEMPLATE: "[FACE]+[STYLE]+[LIGHT], [SCENE], [ACTION], [WARDROBE], [FRAMING 4:5], same bones; expression/pose vary, seed=SAME, ref=Mara-1@0.85, neg=different/aged/twin/photo/3D/anime/extra fingers/people"
+1 Mara [Lisbon tram, rain][waiting][rust trench][close 3/4]
+2 Mara [dawn dock][hauling rope][teal oilskin][full-body wide]
+3 Mara [jazz cellar][singing][ochre dress][waist-up, turned right]
+CHECK [ ]Likeness drift: scar/mole/brows/bob same, all angles/distances? [ ]Light mismatch: amber-left+teal shadow+rim? [ ]Palette creep: teal/ochre/rust only, incl. background? [ ]Style: gouache+ink? FAIL: reroll seed; edit slots only, never locks.
 ```
 
-**Character count: 995 / 1000** (UTF-8, gate 1–1000 characters).
+**Character count: 997 / 1000** (UTF-8, gate 1–1000 characters).
 
 ## What it does
 
 `main.py` (Python standard library only) writes the formula above to `/output/entry.txt`, falling back to `./entry.txt` if `/output` is not writable, and prints the character count.
 
-To reuse the recipe: copy the three LOCK blocks verbatim into every prompt, fill only the `[SCENE]` / `[ACTION]` / `[WARDROBE]` slots, keep the same seed/reference, then run the CHECK line over each generated image before accepting it.
+To reuse the recipe: copy the three LOCK blocks verbatim into every prompt, fill only the `[SCENE]` / `[ACTION]` / `[WARDROBE]` / `[FRAMING]` slots (the three examples deliberately vary distance/angle — close 3/4, full-body wide, waist-up turned — to prove the face lock holds), keep the same seed/reference, then run the CHECK line over each generated image before accepting it.
 
 ## How to run
 
